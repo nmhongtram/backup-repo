@@ -18,3 +18,11 @@ build/
 # AI logs — tracked structure, ignored content
 .ai-log/*.jsonl
 .cursor/
+.codex/
+.claude/
+.gemini/
+.github/hooks/
+.agents/
+.env.example
+.env
+
