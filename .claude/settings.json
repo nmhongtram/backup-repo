@@ -2,34 +2,36 @@
   "hooks": {
     "UserPromptSubmit": [
       {
+        "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/_pyrun.sh scripts/log_hook.py --tool=claude",
-            "shell": "bash"
+            "command": "python scripts/log_hook.py --tool=claude",
+            "timeout": 10
           }
         ]
       }
     ],
     "PostToolUse": [
       {
-        "matcher": ".*",
+        "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/_pyrun.sh scripts/log_hook.py --tool=claude",
-            "shell": "bash"
+            "command": "python scripts/log_hook.py --tool=claude",
+            "timeout": 10
           }
         ]
       }
     ],
     "Stop": [
       {
+        "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/_pyrun.sh scripts/log_hook.py --tool=claude",
-            "shell": "bash"
+            "command": "python scripts/log_hook.py --tool=claude",
+            "timeout": 10
           }
         ]
       }

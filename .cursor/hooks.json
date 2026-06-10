@@ -1,14 +1,28 @@
 {
-  "version": 1,
+  "version": "1.0",
   "hooks": {
-    "beforeSubmitPrompt": [
+    "UserPromptSubmit": [
       {
-        "command": "bash scripts/_pyrun.sh scripts/log_hook.py --tool=cursor"
+        "hooks": [
+          {
+            "type": "command",
+            "name": "log-prompt",
+            "command": "python scripts/log_hook.py --tool=cursor",
+            "timeout": 10
+          }
+        ]
       }
     ],
-    "stop": [
+    "Stop": [
       {
-        "command": "bash scripts/_pyrun.sh scripts/log_hook.py --tool=cursor"
+        "hooks": [
+          {
+            "type": "command",
+            "name": "log-stop",
+            "command": "python scripts/log_hook.py --tool=cursor",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }
