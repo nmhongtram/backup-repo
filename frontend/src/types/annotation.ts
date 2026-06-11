@@ -1,37 +1,16 @@
-import type { ConfidenceLevel } from './grading';
+export type AnnotationKind = 'error' | 'uncertain' | 'correct'
 
 export interface Annotation {
-  id: string;
-  submissionId: string;
-  type: 'highlight' | 'circle' | 'arrow' | 'text' | 'underline';
-  x: number;
-  y: number;
-  width?: number;
-  height?: number;
-  color: string;
-  content?: string;
-  pageNumber: number;
-  createdBy: 'ai' | 'teacher';
-  createdAt: string;
+  id: string
+  kind: AnnotationKind
+  x: number
+  y: number
+  width: number
+  height: number
+  title: string
+  explanation: string
+  question: string
+  suggestedDeduction: number
+  confidence: number
+  rubricItemId: string
 }
-
-export interface CreateAnnotationRequest {
-  submissionId: string;
-  type: Annotation['type'];
-  x: number;
-  y: number;
-  width?: number;
-  height?: number;
-  color?: string;
-  content?: string;
-  pageNumber?: number;
-}
-
-export interface AnnotationTool {
-  type: Annotation['type'];
-  color: string;
-  icon: string;
-  label: string;
-}
-
-export type { ConfidenceLevel };

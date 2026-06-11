@@ -1,45 +1,31 @@
-import type { RubricCriteria } from '@/types';
+import { Check, Edit3, Flag } from 'lucide-react'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Input } from '@/components/ui/Input'
+import type { GradingItem } from '@/types/grading'
+import { cn } from '@/utils/cn'
+import { FeedbackEditor } from './FeedbackEditor'
 
-interface RubricItemCardProps {
-  criteria: RubricCriteria;
-  score: number;
-  onScoreChange: (score: number) => void;
-}
-
-export function RubricItemCard({
-  criteria,
-  score,
-  onScoreChange,
-}: RubricItemCardProps) {
+export function RubricItemCard({ item, active }: { item: GradingItem; active?: boolean }) {
   return (
-    <div className="p-4 bg-gray-50 rounded-lg space-y-3">
-      <div className="flex items-start justify-between">
-        <div className="flex-1">
-          <p className="text-sm font-medium text-gray-700">{criteria.content}</p>
+    <div className={cn('rounded-lg border bg-white p-4', active ? 'border-brand-400 ring-4 ring-brand-100' : 'border-slate-200')}>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h3 className="font-bold text-slate-950">{item.question}</h3>
+          <p className="mt-1 text-sm text-slate-500">AI gợi ý {item.aiScore}/{item.maxScore} điểm</p>
         </div>
-        <div className="flex items-center gap-2 ml-4">
-          <input
-            type="number"
-            value={score}
-            onChange={(e) => onScoreChange(Number(e.target.value))}
-            min={0}
-            max={criteria.maxScore}
-            className="w-16 px-2 py-1 border border-gray-300 rounded text-center"
-          />
-          <span className="text-sm text-gray-500">/{criteria.maxScore}</span>
-        </div>
+        <Badge tone={item.confidence >= 90 ? 'green' : item.confidence >= 70 ? 'yellow' : 'red'}>{item.confidence}%</Badge>
       </div>
-      {criteria.levels.length > 0 && (
-        <div className="space-y-1">
-          <p className="text-xs text-gray-500">Mức điểm:</p>
-          {criteria.levels.map((level, idx) => (
-            <div key={idx} className="flex items-start gap-2 text-xs">
-              <span className="font-medium text-gray-600">{level.score}:</span>
-              <span className="text-gray-600">{level.description}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="mt-3 grid grid-cols-[1fr_auto] gap-3">
+        <Input type="number" step="0.25" defaultValue={item.teacherScore} aria-label="Điểm giáo viên sửa" />
+        <span className="self-center text-sm text-slate-500">/ {item.maxScore}</span>
+      </div>
+      <div className="mt-3"><FeedbackEditor value={item.feedback} /></div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button className="h-9"><Check className="h-4 w-4" />Duyệt</Button>
+        <Button variant="secondary" className="h-9"><Edit3 className="h-4 w-4" />Chỉnh sửa</Button>
+        <Button variant="ghost" className="h-9"><Flag className="h-4 w-4" />Cần xem lại</Button>
+      </div>
     </div>
-  );
+  )
 }

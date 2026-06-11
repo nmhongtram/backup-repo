@@ -1,27 +1,18 @@
-interface AnnotationTooltipProps {
-  content: string;
-  x: number;
-  y: number;
-  onClose: () => void;
-}
+import { Badge } from '@/components/ui/Badge'
+import type { Annotation } from '@/types/annotation'
 
-export function AnnotationTooltip({ content, x, y, onClose }: AnnotationTooltipProps) {
+export function AnnotationTooltip({ annotation }: { annotation: Annotation }) {
   return (
-    <div
-      className="absolute z-50 bg-white shadow-lg rounded-lg p-3 max-w-xs"
-      style={{
-        left: `${x}px`,
-        top: `${y}px`,
-        transform: 'translate(-50%, -100%)',
-      }}
-    >
-      <button
-        onClick={onClose}
-        className="absolute -top-2 -right-2 w-5 h-5 bg-gray-200 rounded-full text-xs"
-      >
-        ×
-      </button>
-      <p className="text-sm text-gray-700 whitespace-pre-wrap">{content}</p>
+    <div className="w-72 rounded-lg border border-slate-200 bg-white p-4 text-sm shadow-xl">
+      <div className="flex items-start justify-between gap-3">
+        <h4 className="font-bold text-slate-950">{annotation.title}</h4>
+        <Badge tone={annotation.confidence >= 90 ? 'green' : annotation.confidence >= 70 ? 'yellow' : 'red'}>{annotation.confidence}%</Badge>
+      </div>
+      <p className="mt-2 text-slate-600">{annotation.explanation}</p>
+      <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
+        <dt className="text-slate-500">Câu/ý</dt><dd className="font-semibold text-slate-800">{annotation.question}</dd>
+        <dt className="text-slate-500">Gợi ý trừ</dt><dd className="font-semibold text-rose-700">{annotation.suggestedDeduction} điểm</dd>
+      </dl>
     </div>
-  );
+  )
 }

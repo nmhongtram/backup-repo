@@ -1,4 +1,4 @@
-export { RubricInputTabs } from './RubricInputTabs';
-export { RubricUploadBox } from './RubricUploadBox';
-export { RubricManualInput } from './RubricManualInput';
-export { RubricPreviewTable } from './RubricPreviewTable';
+export * from './RubricInputTabs'
+export * from './RubricManualInput'
+export * from './RubricPreviewTable'
+export * from './RubricUploadBox'

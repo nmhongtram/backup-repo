@@ -1,68 +1,27 @@
-import { X } from 'lucide-react';
+import { Badge } from '@/components/ui/Badge'
+import { Progress } from '@/components/ui/Progress'
+import { submissionStatus } from '@/constants/status'
+import { students, submissions } from '@/data/mockData'
+import { StudentAssignDropdown } from './StudentAssignDropdown'
 
-export interface UploadFileItem {
-  id: string;
-  name: string;
-  size: number;
-  status: 'pending' | 'uploading' | 'done' | 'error';
-  progress?: number;
-  error?: string;
-}
-
-interface UploadFileListProps {
-  files: UploadFileItem[];
-  onRemove: (id: string) => void;
-}
-
-export function UploadFileList({ files, onRemove }: UploadFileListProps) {
-  const formatSize = (bytes: number) => {
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-  };
-
+export function UploadFileList() {
   return (
-    <div className="space-y-2">
-      {files.map((file) => (
-        <div
-          key={file.id}
-          className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
-        >
-          <div className="flex items-center gap-3">
-            <div
-              className={`w-2 h-2 rounded-full ${
-                file.status === 'done'
-                  ? 'bg-green-500'
-                  : file.status === 'error'
-                  ? 'bg-red-500'
-                  : file.status === 'uploading'
-                  ? 'bg-blue-500 animate-pulse'
-                  : 'bg-gray-400'
-              }`}
-            />
+    <div className="space-y-3">
+      {submissions.map((file) => {
+        const student = students.find((item) => item.id === file.studentId)
+        const tone = file.status === 'blurry' || file.status === 'error' ? 'red' : file.status === 'ocr' ? 'yellow' : 'green'
+        return (
+          <div key={file.id} className="grid gap-3 rounded-lg border border-slate-200 bg-white p-4 sm:grid-cols-[1.3fr_1fr_1fr] sm:items-center">
             <div>
-              <p className="text-sm font-medium text-gray-700 truncate max-w-[200px]">
-                {file.name}
-              </p>
-              <p className="text-xs text-gray-500">
-                {formatSize(file.size)}
-                {file.status === 'uploading' && file.progress !== undefined && (
-                  <span> - {file.progress}%</span>
-                )}
-                {file.status === 'error' && file.error && (
-                  <span className="text-red-500"> - {file.error}</span>
-                )}
-              </p>
+              <p className="font-semibold text-slate-900">{file.filename}</p>
+              <p className="text-sm text-slate-500">{student?.name}</p>
+              <div className="mt-2"><Progress value={file.progress} /></div>
             </div>
+            <StudentAssignDropdown value={file.studentId} />
+            <Badge tone={tone}>{submissionStatus[file.status]}</Badge>
           </div>
-          <button
-            onClick={() => onRemove(file.id)}
-            className="p-1 text-gray-400 hover:text-red-500"
-          >
-            <X size={16} />
-          </button>
-        </div>
-      ))}
+        )
+      })}
     </div>
-  );
+  )
 }

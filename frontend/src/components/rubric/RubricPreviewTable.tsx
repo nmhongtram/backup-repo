@@ -1,45 +1,31 @@
-import type { Rubric } from '@/types';
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Table, Td, Th } from '@/components/ui/Table'
+import type { RubricItem } from '@/types/rubric'
 
-interface RubricPreviewTableProps {
-  rubric: Rubric;
-  onEdit?: () => void;
-}
-
-export function RubricPreviewTable({ rubric, onEdit }: RubricPreviewTableProps) {
+export function RubricPreviewTable({ items }: { items: RubricItem[] }) {
+  const total = items.reduce((sum, item) => sum + item.maxScore, 0)
   return (
-    <div className="bg-white rounded-lg shadow overflow-hidden">
-      <div className="px-6 py-4 border-b flex justify-between items-center">
-        <h3 className="font-medium">{rubric.title}</h3>
-        {onEdit && (
-          <button onClick={onEdit} className="text-sm text-primary-600 hover:underline">
-            Chỉnh sửa
-          </button>
-        )}
+    <div className="space-y-3">
+      <div className="flex items-center justify-between">
+        <h3 className="font-semibold text-slate-900">Bảng tiêu chí dự kiến</h3>
+        <Badge tone={total === 10 ? 'green' : 'yellow'}>{total === 10 ? 'Khớp tổng điểm 10' : `Tổng điểm chưa khớp: ${total}`}</Badge>
       </div>
-      <table className="min-w-full">
-        <thead className="bg-gray-50">
-          <tr>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase w-12">#</th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tiêu chí</th>
-            <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase w-24">Điểm</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-gray-200">
-          {rubric.criteria.map((c) => (
-            <tr key={c.id}>
-              <td className="px-6 py-4 text-sm text-gray-500">{c.order}</td>
-              <td className="px-6 py-4 text-sm">{c.content}</td>
-              <td className="px-6 py-4 text-sm text-center font-medium">{c.maxScore}</td>
+      <Table>
+        <thead><tr><Th>Câu/Ý</Th><Th>Tiêu chí</Th><Th>Điểm tối đa</Th><Th>Cách trừ điểm</Th><Th>Độ tin cậy</Th><Th>Thao tác</Th></tr></thead>
+        <tbody className="divide-y divide-slate-100">
+          {items.map((item) => (
+            <tr key={item.id}>
+              <Td>{item.question}</Td>
+              <Td>{item.criteria}</Td>
+              <Td>{item.maxScore}</Td>
+              <Td>{item.deduction}</Td>
+              <Td><Badge tone={item.confidence >= 90 ? 'green' : item.confidence >= 70 ? 'yellow' : 'red'}>{item.confidence}%</Badge></Td>
+              <Td><Button variant="ghost" className="h-8 px-2">Sửa</Button></Td>
             </tr>
           ))}
         </tbody>
-        <tfoot className="bg-gray-50">
-          <tr>
-            <td colSpan={2} className="px-6 py-3 text-sm font-medium">Tổng cộng</td>
-            <td className="px-6 py-3 text-sm text-center font-bold">{rubric.totalScore}</td>
-          </tr>
-        </tfoot>
-      </table>
+      </Table>
     </div>
-  );
+  )
 }

@@ -1,34 +1,21 @@
+import { Download, Send } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader } from '@/components/ui/Card'
+import { Table, Td, Th } from '@/components/ui/Table'
+import { exams, gradebookRows } from '@/data/mockData'
+
 export function GradebookPage() {
   return (
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Bảng điểm</h1>
-        <button className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">
-          Xuất Excel
-        </button>
+    <div className="page-shell space-y-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-slate-500">Bảng điểm dạng spreadsheet, có điểm cuối cùng, điểm AI gợi ý và phần giáo viên đã sửa.</p>
+        <div className="flex gap-2"><Button variant="secondary"><Download className="h-4 w-4" />Export Excel/CSV</Button><Button><Send className="h-4 w-4" />Publish kết quả</Button></div>
       </div>
-      <div className="bg-white rounded-lg shadow overflow-hidden">
-        <table className="min-w-full">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Họ tên</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Điểm</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">%</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Xếp loại</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            <tr>
-              <td className="px-6 py-4">Nguyễn Văn A</td>
-              <td className="px-6 py-4">8.5/10</td>
-              <td className="px-6 py-4">85%</td>
-              <td className="px-6 py-4">
-                <span className="px-2 py-1 bg-green-100 text-green-700 text-sm rounded">Giỏi</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <Card><CardHeader><h2 className="font-bold">Sổ điểm lớp 10A1</h2></CardHeader><CardContent>
+        <Table><thead><tr><Th>Học sinh</Th>{exams.map((exam) => <Th key={exam.id}>{exam.title}</Th>)}<Th>Chênh lệch GV sửa</Th></tr></thead><tbody className="divide-y divide-slate-100">
+          {gradebookRows.map((row) => <tr key={row.studentId}><Td>{row.studentName}</Td>{exams.map((exam) => { const score = row.scores.find((s) => s.examId === exam.id); return <Td key={exam.id}>{score ? `${score.finalScore} (AI ${score.aiScore})` : '-'}</Td> })}<Td>{row.scores[0]?.teacherDelta ?? 0}</Td></tr>)}
+        </tbody></Table>
+      </CardContent></Card>
     </div>
-  );
+  )
 }

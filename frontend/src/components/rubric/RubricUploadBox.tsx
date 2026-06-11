@@ -1,32 +1,17 @@
-interface RubricUploadBoxProps {
-  isUploading?: boolean;
-}
+import { FileUp } from 'lucide-react'
+import { Badge } from '@/components/ui/Badge'
 
-export function RubricUploadBox({ isUploading }: RubricUploadBoxProps) {
+export function RubricUploadBox() {
   return (
-    <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-primary-400 transition-colors">
-      <svg
-        className="mx-auto h-12 w-12 text-gray-400"
-        stroke="currentColor"
-        fill="none"
-        viewBox="0 0 48 48"
-      >
-        <path
-          d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <p className="mt-2 text-sm text-gray-600">Kéo thả file rubric vào đây</p>
-      <p className="mt-1 text-xs text-gray-500">Hỗ trợ: PDF, JPG, PNG</p>
-      {isUploading ? (
-        <p className="mt-4 text-primary-600">Đang xử lý...</p>
-      ) : (
-        <button className="mt-4 px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700">
-          Chọn file
-        </button>
-      )}
+    <div className="rounded-lg border-2 border-dashed border-brand-200 bg-brand-50/60 p-6 text-center">
+      <FileUp className="mx-auto h-10 w-10 text-brand-600" />
+      <h3 className="mt-3 font-semibold text-slate-900">Tải file rubric, đáp án hoặc thang điểm</h3>
+      <p className="mt-1 text-sm text-slate-500">Hỗ trợ PDF, DOCX, XLSX, PNG, JPG. GradeMind sẽ đọc và tạo bảng tiêu chí dự kiến.</p>
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
+        <Badge tone="blue">Đang đọc file</Badge>
+        <Badge tone="green">Đã phân tích</Badge>
+        <Badge tone="yellow">Cần xem lại</Badge>
+      </div>
     </div>
-  );
+  )
 }

@@ -1,35 +1,16 @@
-export const ROUTES = {
-  // Auth
-  LOGIN: '/login',
-  REGISTER: '/register',
-
-  // Teacher
-  DASHBOARD: '/dashboard',
-  CLASSES: '/classes',
-  CREATE_TEST: '/create-test',
-  UPLOAD_SUBMISSIONS: '/upload-submissions',
-  OCR_REVIEW: '/ocr-review',
-  GRADING_EDITOR: '/grading/:submissionId',
-  GRADEBOOK: '/gradebook',
-  MISTAKE_ANALYTICS: '/mistake-analytics',
-  REGRADE_QUEUE: '/regrade-queue',
-
-  // Student
-  STUDENT_DASHBOARD: '/student/dashboard',
-  STUDENT_RESULT_DETAIL: '/student/result/:gradeId',
-  REGRADE_REQUEST: '/student/regrade-request',
-
-  // API
-  API_AUTH_LOGIN: '/api/auth/login',
-  API_AUTH_REGISTER: '/api/auth/register',
-  API_AUTH_ME: '/api/auth/me',
-  API_CLASSES: '/api/classes',
-  API_EXAMS: '/api/exams',
-  API_RUBRICS: '/api/rubrics',
-  API_SUBMISSIONS: '/api/submissions',
-  API_GRADINGS: '/api/gradings',
-  API_GRADEBOOK: '/api/gradebook',
-  API_REGRADES: '/api/regrades',
-} as const;
-
-export type RouteKey = keyof typeof ROUTES;
+export const routes = {
+  login: '/login',
+  register: '/register',
+  teacherDashboard: '/teacher/dashboard',
+  teacherClasses: '/teacher/classes',
+  teacherNewTest: '/teacher/tests/new',
+  teacherUpload: '/teacher/tests/kt-15p-dai-so/upload',
+  teacherOcrReview: '/teacher/submissions/sub-001/ocr-review',
+  teacherGrading: '/teacher/submissions/sub-001/grading',
+  teacherGradebook: '/teacher/gradebook',
+  teacherAnalytics: '/teacher/analytics',
+  teacherRegrade: '/teacher/regrade-requests',
+  studentDashboard: '/student/dashboard',
+  studentResult: '/student/results/result-001',
+  studentRegrade: '/student/regrade/rg-001',
+}

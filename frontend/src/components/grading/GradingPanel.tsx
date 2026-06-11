@@ -1,57 +1,43 @@
-import type { RubricCriteria, GradingScore } from '@/types';
-import { RubricItemCard } from './RubricItemCard';
-import { FeedbackEditor } from './FeedbackEditor';
+import { useState } from 'react'
+import { Badge } from '@/components/ui/Badge'
+import { Tabs } from '@/components/ui/Tabs'
+import type { GradingItem } from '@/types/grading'
+import { RubricItemCard } from './RubricItemCard'
 
-interface GradingPanelProps {
-  criteria: RubricCriteria[];
-  scores: GradingScore[];
-  overallFeedback?: string;
-  onScoreChange: (criteriaId: string, score: number) => void;
-  onFeedbackChange: (feedback: string) => void;
-  totalScore: number;
-  maxScore: number;
-}
+export function GradingPanel({ items, activeRubricItemId }: { items: GradingItem[]; activeRubricItemId?: string }) {
+  const [tab, setTab] = useState('all')
+  const total = items.reduce((sum, item) => sum + item.teacherScore, 0)
+  const filtered = items.filter((item) => {
+    if (tab === 'pending') return item.status === 'pending'
+    if (tab === 'low') return item.confidence < 70
+    if (tab === 'regrade') return item.status === 'needs_review'
+    if (tab === 'approved') return item.status === 'approved'
+    return true
+  })
 
-export function GradingPanel({
-  criteria,
-  scores,
-  overallFeedback,
-  onScoreChange,
-  onFeedbackChange,
-  totalScore,
-  maxScore,
-}: GradingPanelProps) {
   return (
-    <div className="flex flex-col h-full bg-white rounded-lg shadow">
-      <div className="p-4 border-b">
-        <h3 className="font-medium">Rubric & Điểm</h3>
-      </div>
-      <div className="flex-1 overflow-auto p-4 space-y-4">
-        {criteria.map((c) => {
-          const currentScore = scores.find((s) => s.criteriaId === c.id);
-          return (
-            <RubricItemCard
-              key={c.id}
-              criteria={c}
-              score={currentScore?.score ?? 0}
-              onScoreChange={(score) => onScoreChange(c.id, score)}
-            />
-          );
-        })}
-      </div>
-      <div className="p-4 border-t">
-        <div className="flex justify-between text-lg font-bold mb-4">
-          <span>Tổng cộng</span>
-          <span className="text-primary-600">
-            {totalScore}/{maxScore}
-          </span>
+    <aside className="space-y-4">
+      <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-soft">
+        <p className="text-sm text-slate-500">Tổng điểm tạm tính</p>
+        <div className="mt-1 flex items-end justify-between">
+          <strong className="text-3xl text-slate-950">{total.toFixed(2)}/10</strong>
+          <Badge tone="yellow">2 mục cần xem lại</Badge>
         </div>
-        <FeedbackEditor
-          value={overallFeedback || ''}
-          onChange={onFeedbackChange}
-          placeholder="Nhận xét tổng quát..."
-        />
       </div>
-    </div>
-  );
+      <Tabs
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: 'all', label: 'Tất cả' },
+          { id: 'pending', label: 'Chờ duyệt' },
+          { id: 'low', label: 'Độ tin cậy thấp' },
+          { id: 'regrade', label: 'Cần chấm lại' },
+          { id: 'approved', label: 'Đã duyệt' },
+        ]}
+      />
+      <div className="space-y-3">
+        {filtered.map((item) => <RubricItemCard key={item.id} item={item} active={item.rubricItemId === activeRubricItemId} />)}
+      </div>
+    </aside>
+  )
 }

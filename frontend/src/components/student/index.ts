@@ -1,1 +1,3 @@
-export { RegradeRequestModal } from './RegradeRequestModal';
+export * from './RegradeRequestModal'
+export * from './StudentAnswerViewer'
+export * from './StudentScoreCard'

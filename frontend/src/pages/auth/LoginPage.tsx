@@ -1,40 +1,38 @@
+import { Mail, Lock, Chrome } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent } from '@/components/ui/Card'
+import { Input } from '@/components/ui/Input'
+import { routes } from '@/constants/routes'
+
 export function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="max-w-md w-full p-6 bg-white rounded-lg shadow-md">
-        <h1 className="text-2xl font-bold text-center mb-6">GradeMind</h1>
-        <p className="text-gray-600 text-center mb-6">Đăng nhập để tiếp tục</p>
-        <form className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-            <input
-              type="email"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md"
-              placeholder="teacher@school.edu.vn"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Mật khẩu</label>
-            <input
-              type="password"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md"
-              placeholder="••••••••"
-            />
-          </div>
-          <button
-            type="submit"
-            className="w-full py-2 px-4 bg-primary-600 text-white rounded-md hover:bg-primary-700"
-          >
-            Đăng nhập
-          </button>
-        </form>
-        <p className="mt-4 text-center text-sm text-gray-600">
-          Chưa có tài khoản?{' '}
-          <a href="/register" className="text-primary-600 hover:underline">
-            Đăng ký
-          </a>
-        </p>
-      </div>
-    </div>
-  );
+    <main className="grid min-h-screen bg-gradient-to-br from-brand-50 via-white to-violet-50 lg:grid-cols-[1fr_0.9fr]">
+      <section className="flex items-center justify-center px-6 py-12">
+        <Card className="w-full max-w-md">
+          <CardContent className="p-8">
+            <div className="mb-8">
+              <div className="grid h-12 w-12 place-items-center rounded-lg bg-gradient-to-br from-brand-600 to-violet-500 text-xl font-black text-white">G</div>
+              <h1 className="mt-4 text-2xl font-black text-slate-950">Đăng nhập GradeMind</h1>
+              <p className="mt-2 text-sm text-slate-500">Dành cho giáo viên và học sinh theo dõi bài kiểm tra Toán.</p>
+            </div>
+            <div className="space-y-4">
+              <label className="block text-sm font-semibold text-slate-700">Email<Input className="mt-2" type="email" placeholder="giaovien@school.edu.vn" /></label>
+              <label className="block text-sm font-semibold text-slate-700">Mật khẩu<Input className="mt-2" type="password" placeholder="••••••••" /></label>
+              <Button className="w-full" onClick={() => { window.location.href = routes.teacherDashboard }}><Mail className="h-4 w-4" />Đăng nhập</Button>
+              <Button variant="secondary" className="w-full"><Chrome className="h-4 w-4" />Đăng nhập bằng Google</Button>
+            </div>
+            <p className="mt-6 text-center text-sm text-slate-500">Chưa có tài khoản? <Link className="font-semibold text-brand-700" to={routes.register}>Đăng ký</Link></p>
+          </CardContent>
+        </Card>
+      </section>
+      <section className="hidden items-center justify-center bg-brand-600 p-12 text-white lg:flex">
+        <div className="max-w-lg">
+          <Lock className="h-12 w-12 text-brand-100" />
+          <h2 className="mt-6 text-4xl font-black">Chấm bài viết tay có kiểm soát</h2>
+          <p className="mt-4 text-lg text-brand-100">OCR, gợi ý điểm, annotation lỗi sai và bước duyệt cuối cùng cho giáo viên phổ thông.</p>
+        </div>
+      </section>
+    </main>
+  )
 }

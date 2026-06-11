@@ -1,21 +1,15 @@
-export interface Class {
-  id: string;
-  name: string;
-  subject: string;
-  grade: number;
-  teacherId: string;
-  studentCount: number;
-  createdAt: string;
+export interface Student {
+  id: string
+  name: string
+  code: string
+  email: string
+  classId: string
 }
 
-export interface CreateClassRequest {
-  name: string;
-  subject: string;
-  grade: number;
-}
-
-export interface StudentInClass {
-  id: string;
-  name: string;
-  email: string;
+export interface ClassRoom {
+  id: string
+  name: string
+  grade: string
+  studentCount: number
+  teacherName: string
 }

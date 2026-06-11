@@ -1,36 +1,32 @@
+import { Plus, Upload } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader } from '@/components/ui/Card'
+import { Input } from '@/components/ui/Input'
+import { Table, Td, Th } from '@/components/ui/Table'
+import { classes, students } from '@/data/mockData'
+
 export function ClassesPage() {
   return (
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Danh sách lớp học</h1>
-        <button className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700">
-          + Tạo lớp mới
-        </button>
-      </div>
-      <div className="bg-white rounded-lg shadow overflow-hidden">
-        <table className="min-w-full">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tên lớp</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Môn</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Khối</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">HS</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Thao tác</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            <tr>
-              <td className="px-6 py-4">10A1</td>
-              <td className="px-6 py-4">Toán</td>
-              <td className="px-6 py-4">10</td>
-              <td className="px-6 py-4">42</td>
-              <td className="px-6 py-4">
-                <button className="text-primary-600 hover:underline">Xem</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <div className="page-shell grid gap-6 xl:grid-cols-[320px_1fr]">
+      <Card>
+        <CardHeader><div className="flex items-center justify-between"><h2 className="font-bold">Danh sách lớp</h2><Button className="h-9"><Plus className="h-4 w-4" />Thêm</Button></div></CardHeader>
+        <CardContent className="space-y-3">
+          {classes.map((item) => <div key={item.id} className="rounded-lg border border-slate-200 p-4"><p className="font-bold text-slate-950">{item.name}</p><p className="text-sm text-slate-500">{item.grade} · {item.studentCount} học sinh</p></div>)}
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="font-bold">Học sinh lớp 10A1</h2>
+            <div className="flex gap-2"><Input placeholder="Tìm kiếm học sinh" /><Button variant="secondary"><Upload className="h-4 w-4" />Import Excel</Button></div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Table><thead><tr><Th>Mã HS</Th><Th>Họ tên</Th><Th>Email</Th><Th>Lớp</Th></tr></thead><tbody className="divide-y divide-slate-100">
+            {students.map((student) => <tr key={student.id}><Td>{student.code}</Td><Td>{student.name}</Td><Td>{student.email}</Td><Td>{classes.find((c) => c.id === student.classId)?.name}</Td></tr>)}
+          </tbody></Table>
+        </CardContent>
+      </Card>
     </div>
-  );
+  )
 }

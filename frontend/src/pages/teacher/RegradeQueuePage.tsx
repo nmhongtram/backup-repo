@@ -1,27 +1,24 @@
+import { useState } from 'react'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader } from '@/components/ui/Card'
+import { Modal } from '@/components/ui/Modal'
+import { Table, Td, Th } from '@/components/ui/Table'
+import { Textarea } from '@/components/ui/Textarea'
+import { regradeRequests } from '@/data/mockData'
+
 export function RegradeQueuePage() {
+  const [open, setOpen] = useState(false)
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-6">Hàng đợi phúc khảo</h1>
-      <div className="space-y-4">
-        <div className="bg-white rounded-lg shadow p-6">
-          <div className="flex justify-between items-start mb-4">
-            <div>
-              <h3 className="font-medium">Nguyễn Văn B - Bài kiểm tra chương 3</h3>
-              <p className="text-sm text-gray-500">Yêu cầu: 7.5 → 8.5 điểm</p>
-              <p className="text-sm text-gray-500">Lý do: Sai sót khi chấm</p>
-            </div>
-            <span className="px-2 py-1 bg-yellow-100 text-yellow-700 text-sm rounded">Chờ duyệt</span>
-          </div>
-          <div className="flex gap-2">
-            <button className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">
-              Duyệt
-            </button>
-            <button className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700">
-              Từ chối
-            </button>
-          </div>
-        </div>
-      </div>
+    <div className="page-shell">
+      <Card><CardHeader><h2 className="font-bold">Danh sách yêu cầu phúc khảo</h2></CardHeader><CardContent>
+        <Table><thead><tr><Th>Học sinh</Th><Th>Bài kiểm tra</Th><Th>Câu/Ý</Th><Th>Lý do</Th><Th>Trạng thái</Th><Th>Thao tác</Th></tr></thead><tbody className="divide-y divide-slate-100">
+          {regradeRequests.map((request) => <tr key={request.id}><Td>{request.studentName}</Td><Td>{request.examTitle}</Td><Td>{request.question}</Td><Td>{request.reason}</Td><Td><Badge tone={request.status === 'pending' ? 'yellow' : 'green'}>{request.status === 'pending' ? 'Chờ xử lý' : 'Giáo viên đã phản hồi'}</Badge></Td><Td><Button className="h-9" onClick={() => setOpen(true)}>Phản hồi</Button></Td></tr>)}
+        </tbody></Table>
+      </CardContent></Card>
+      <Modal open={open} title="Phản hồi phúc khảo" onClose={() => setOpen(false)}>
+        <div className="space-y-4"><select className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm"><option>Giữ điểm</option><option>Cập nhật điểm</option></select><Textarea placeholder="Phản hồi cho học sinh..." /><Button onClick={() => setOpen(false)}>Đánh dấu đã xử lý</Button></div>
+      </Modal>
     </div>
-  );
+  )
 }

@@ -7,18 +7,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
+        brand: {
+          50: '#eef6ff',
+          100: '#d9ebff',
+          500: '#2f74ff',
+          600: '#245de6',
+          700: '#2249b8',
         },
+        violet: {
+          50: '#f5f2ff',
+          100: '#ebe4ff',
+          500: '#7a5cff',
+          600: '#6044dc',
+        },
+      },
+      boxShadow: {
+        soft: '0 10px 30px rgba(34, 53, 104, 0.08)',
       },
     },
   },
