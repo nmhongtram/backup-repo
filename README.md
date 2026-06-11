@@ -1,54 +1,18 @@
 # GradeMind
 
-GradeMind là ứng dụng web hỗ trợ giáo viên Toán THCS/THPT chấm bài viết tay bằng AI. Hệ thống kết hợp frontend React, backend FastAPI và LangGraph agent để tiến tới quy trình: upload bài làm, OCR, chấm theo rubric, gợi ý nhận xét và cho giáo viên duyệt lại trước khi công bố điểm.
+GradeMind là web app hỗ trợ giáo viên Toán THCS/THPT chấm bài viết tay với AI. Repo hiện có backend FastAPI trong `src/` và frontend React/Vite tách riêng trong `frontend/`.
 
 ## Tổng Quan
 
 | Hạng mục | Công nghệ |
 | --- | --- |
-| Frontend | React 18, Vite, TypeScript, React Router, Tailwind CSS |
+| Frontend | Vite, React 18, TypeScript, React Router, Tailwind CSS, lucide-react |
 | Backend | FastAPI, Uvicorn, Pydantic |
 | AI agent | LangGraph, LangChain |
 | LLM | OpenAI qua `langchain-openai` |
 | Test | Pytest, HTTPX, Pytest Asyncio |
-| Tooling | Ruff, Docker, Docker Compose |
 
-## Chức Năng Mục Tiêu
-
-- Quản lý lớp học, đề kiểm tra và rubric.
-- Upload bài làm viết tay của học sinh.
-- OCR nội dung từ ảnh hoặc file scan.
-- Chấm điểm theo rubric với sự hỗ trợ của AI.
-- Gợi ý nhận xét, lỗi sai và mức độ tự tin.
-- Cho giáo viên review, chỉnh sửa và xác nhận điểm.
-- Công bố kết quả cho học sinh.
-- Hỗ trợ phúc khảo và phân tích lỗi sai phổ biến.
-
-## Trạng Thái Hiện Tại
-
-Repo hiện đã có khung đầy đủ cho backend, frontend, agent, service, model, test và Docker.
-
-Đang chạy được:
-
-- `GET /health`
-- `GET /api/v1/status`
-- `POST /api/v1/chat`
-- LangGraph agent mẫu với 2 node: `analyze` và `respond`
-- Frontend có sẵn các màn hình chính cho giáo viên và học sinh
-- Test backend cho health check, chat validation, status và agent state
-
-Đang ở dạng scaffold hoặc cần hoàn thiện:
-
-- Database và persistence layer
-- JWT authentication
-- OCR thật từ ảnh/file scan
-- API nghiệp vụ cho class, exam, rubric, submission, grading, gradebook, regrade
-- Pipeline chấm bài hoàn chỉnh theo rubric
-- Kết nối frontend service với backend thật
-
-## Cài Đặt Nhanh
-
-### Backend
+## Chạy Backend
 
 ```bash
 python -m venv venv
@@ -72,13 +36,13 @@ pip install -r requirements.txt
 uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Sau khi chạy:
+Backend:
 
 - Health check: `http://localhost:8000/health`
 - Swagger UI: `http://localhost:8000/docs`
-- OpenAPI JSON: `http://localhost:8000/openapi.json`
+- API prefix: `http://localhost:8000/api/v1`
 
-### Frontend
+## Chạy Frontend
 
 ```bash
 cd frontend
@@ -86,92 +50,31 @@ npm install
 npm run dev
 ```
 
-Vite thường chạy tại:
+Frontend mặc định chạy tại:
 
 ```text
 http://localhost:5173
 ```
 
-Nếu frontend cần gọi backend local, tạo `frontend/.env`:
+Build production:
+
+```bash
+cd frontend
+npm run build
+```
+
+Nếu cần cấu hình API URL:
+
+```bash
+cd frontend
+copy .env.example .env
+```
 
 ```env
 VITE_API_URL=http://localhost:8000/api/v1
 ```
 
-## Chạy Bằng Docker
-
-```bash
-docker-compose up --build
-```
-
-Chạy nền:
-
-```bash
-docker-compose up -d
-```
-
-Xem log:
-
-```bash
-docker-compose logs -f
-```
-
-Dừng service:
-
-```bash
-docker-compose down
-```
-
-Backend chạy tại:
-
-```text
-http://localhost:8000
-```
-
-## API Hiện Có
-
-### `GET /health`
-
-Response mẫu:
-
-```json
-{
-  "status": "ok",
-  "env": "development"
-}
-```
-
-### `GET /api/v1/status`
-
-Response mẫu:
-
-```json
-{
-  "status": "ready",
-  "agent": "LangGraph Agent v1.0"
-}
-```
-
-### `POST /api/v1/chat`
-
-Request:
-
-```json
-{
-  "message": "Hello"
-}
-```
-
-Response mẫu:
-
-```json
-{
-  "response": "...",
-  "analysis": "..."
-}
-```
-
-Nếu `message` rỗng, backend trả validation error `422`.
+Hiện frontend đang dùng mock data trong `frontend/src/data/mockData.ts`, chưa gọi API thật.
 
 ## Route Frontend
 
@@ -186,192 +89,79 @@ Nếu `message` rỗng, backend trả validation error `422`.
 
 | Route | Mục đích |
 | --- | --- |
-| `/dashboard` | Tổng quan |
-| `/classes` | Quản lý lớp |
-| `/create-test` | Tạo bài kiểm tra |
-| `/upload-submissions` | Upload bài làm |
-| `/ocr-review` | Kiểm tra kết quả OCR |
-| `/grading/:submissionId` | Chấm bài |
-| `/gradebook` | Bảng điểm |
-| `/mistake-analytics` | Phân tích lỗi sai |
-| `/regrade-queue` | Hàng đợi phúc khảo |
+| `/teacher/dashboard` | Dashboard tổng quan |
+| `/teacher/classes` | Quản lý lớp học |
+| `/teacher/tests/new` | Tạo bài kiểm tra, nhập đề, lời giải mẫu và tiêu chí chấm |
+| `/teacher/tests/:testId/upload` | Upload ảnh/PDF bài làm học sinh |
+| `/teacher/submissions/:submissionId/ocr-review` | Kiểm tra và sửa OCR |
+| `/teacher/submissions/:submissionId/grading` | Grading Editor với ảnh, annotation và panel chấm điểm |
+| `/teacher/gradebook` | Sổ điểm, export và publish kết quả |
+| `/teacher/analytics` | Phân tích lỗi phổ biến |
+| `/teacher/regrade-requests` | Hàng đợi yêu cầu phúc khảo |
 
 ### Học sinh
 
 | Route | Mục đích |
 | --- | --- |
 | `/student/dashboard` | Dashboard học sinh |
-| `/student/result/:gradeId` | Chi tiết kết quả |
-| `/student/regrade-request` | Gửi yêu cầu phúc khảo |
+| `/student/results/:resultId` | Xem điểm, feedback và ảnh bài làm có annotation |
+| `/student/regrade/:requestId` | Gửi và theo dõi yêu cầu phúc khảo |
 
-## Luồng Agent
+## UI Flow Đã Scaffold
 
-Agent hiện được khai báo trong `src/agents/graph.py`:
+- Giáo viên: login → dashboard → lớp học → tạo bài kiểm tra → nhập đề/lời giải/rubric → upload bài làm → OCR review → grading editor → gradebook → analytics → xử lý phúc khảo.
+- Rubric có 2 cách nhập: upload file rubric/đáp án/thang điểm hoặc nhập tiêu chí thủ công.
+- Grading Editor có viewer ảnh bài làm bên trái, overlay annotation theo màu, tooltip giải thích lỗi và panel chấm điểm bên phải.
+- Reject bài chuyển sang trạng thái `Cần chấm lại` qua modal lý do.
+- Học sinh: login → dashboard → xem kết quả đã publish → xem annotation/feedback → gửi phúc khảo theo câu/ý.
 
-```text
-START
-  -> analyze
-  -> should_continue
-  -> respond
-  -> END
-```
-
-Hướng mở rộng cho pipeline chấm bài:
-
-```text
-upload
-  -> image_quality_check
-  -> ocr
-  -> rubric_parse
-  -> grading
-  -> score_validation
-  -> feedback
-  -> annotation
-  -> teacher_review
-```
-
-## Cấu Trúc Thư Mục
+## Cấu Trúc Chính
 
 ```text
 C2-App-063/
-|-- src/
-|   |-- agents/        LangGraph agent, state, nodes, tools
-|   |-- api/           FastAPI routers
-|   |-- models/        Pydantic models và schema nghiệp vụ
-|   |-- services/      Service layer
-|   |-- config.py      Cấu hình môi trường
-|   `-- main.py        FastAPI app entrypoint
+|-- src/                  Backend FastAPI, API routes, models, services, agents
 |-- frontend/
+|   |-- public/
 |   |-- src/
-|   |   |-- app/       App root và routing
-|   |   |-- components/
-|   |   |-- constants/
+|   |   |-- app/          App root và router
+|   |   |-- pages/        Auth, teacher, student pages
+|   |   |-- components/   Layout, UI primitives, rubric, upload, grading, student
+|   |   |-- data/         Mock data tiếng Việt
+|   |   |-- services/     API client và mock service stubs
 |   |   |-- hooks/
-|   |   |-- pages/
-|   |   |-- services/
-|   |   |-- styles/
 |   |   |-- types/
-|   |   `-- utils/
+|   |   |-- constants/
+|   |   |-- utils/
+|   |   `-- styles/
 |   |-- package.json
-|   `-- vite.config.ts
-|-- tests/             Test backend
-|-- docs/              Tài liệu bổ sung
-|-- eval/              Kết quả đánh giá/thử nghiệm
-|-- presentation/      Tài liệu trình bày
-|-- scripts/           Script hỗ trợ
+|   |-- vite.config.ts
+|   `-- tailwind.config.js
+|-- docs/
+|-- tests/
 |-- Dockerfile
 |-- docker-compose.yml
-|-- Makefile
 |-- requirements.txt
-|-- .env.example
 `-- README.md
 ```
 
-## Test Và Kiểm Tra Code
+## Kiểm Tra
 
 Backend:
 
 ```bash
 pytest tests/ -v
 ruff check src/ tests/
-ruff format src/ tests/
-```
-
-Hoặc dùng Makefile:
-
-```bash
-make test
-make lint
-make format
-make check
 ```
 
 Frontend:
 
 ```bash
 cd frontend
-npm run lint
 npm run build
 ```
 
-Lưu ý: `make typecheck` gọi `mypy src/`, nhưng `mypy` hiện chưa có trong `requirements.txt`.
+## Ghi Chú
 
-## Biến Môi Trường Chính
-
-| Biến | Ý nghĩa |
-| --- | --- |
-| `OPENAI_API_KEY` | API key để gọi OpenAI |
-| `DATABASE_URL` | Chuỗi kết nối database |
-| `CHROMA_PERSIST_DIR` | Nơi lưu Chroma vector store nếu dùng |
-| `APP_ENV` | Môi trường chạy app |
-| `APP_PORT` | Port backend |
-| `APP_HOST` | Host backend |
-| `CORS_ORIGINS` | Danh sách origin frontend được phép gọi API |
-| `LANGCHAIN_API_KEY` | API key LangSmith nếu bật tracing |
-| `LANGCHAIN_PROJECT` | Tên project LangSmith |
-| `LANGCHAIN_TRACING_V2` | Bật/tắt LangSmith tracing |
-| `LOG_LEVEL` | Mức log |
-
-## Roadmap
-
-1. Hoàn thiện authentication và phân quyền.
-2. Thêm database models, persistence layer và migration.
-3. Implement API nghiệp vụ cho lớp học, đề, rubric, bài làm, chấm điểm và phúc khảo.
-4. Nối frontend với API thật.
-5. Hoàn thiện upload file và lưu metadata bài làm.
-6. Implement OCR service.
-7. Mở rộng LangGraph agent thành pipeline chấm bài theo rubric.
-8. Thêm review flow cho giáo viên.
-9. Implement gradebook, export và phân tích lỗi sai.
-10. Bổ sung unit test, integration test và E2E test.
-
-## Troubleshooting
-
-### Backend không start
-
-```bash
-pip install -r requirements.txt
-```
-
-Đảm bảo virtual environment đã được kích hoạt.
-
-### Frontend không gọi được API
-
-Kiểm tra `frontend/.env`:
-
-```env
-VITE_API_URL=http://localhost:8000/api/v1
-```
-
-Kiểm tra backend:
-
-```text
-http://localhost:8000/health
-```
-
-Kiểm tra CORS trong `.env` backend:
-
-```env
-CORS_ORIGINS=http://localhost:3000,http://localhost:5173
-```
-
-### OpenAI call lỗi
-
-Kiểm tra:
-
-- `.env` có `OPENAI_API_KEY`
-- API key còn hiệu lực
-- Máy có kết nối mạng
-- Model trong cấu hình khớp với code đang dùng
-
-## Tài Liệu Liên Quan
-
-- `ARCHITECTURE.md`
-- `docs/`
-- `WORKLOG.md`
-- `JOURNAL.md`
-- `presentation/`
-
-## License
-
-Repo hiện chưa có file `LICENSE`. Nếu dự án cần công bố mã nguồn hoặc nộp sản phẩm chính thức, nên bổ sung license phù hợp trước khi phát hành.
+- Không commit secrets hoặc API keys.
+- Backend nghiệp vụ cho class, exam, rubric, submission, grading, gradebook và regrade hiện vẫn ở mức scaffold.
+- Frontend đã có service layer để sau này nối API thật mà không cần thay UI lớn.
