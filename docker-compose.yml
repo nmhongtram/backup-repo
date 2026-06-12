@@ -1,20 +1,121 @@
-version: "3.8"
-
 services:
-  backend:
-    build:
-      context: .
-      dockerfile: Dockerfile
+  api-gateway:
+    build: .
+    command: node src/gateway.js
     ports:
       - "8000:8000"
     env_file:
       - .env
+    environment:
+      GATEWAY_HOST: 0.0.0.0
+      AUTH_SERVICE_URL: http://auth-service:8011
+      USER_SERVICE_URL: http://user-service:8012
+      RUBRIC_SERVICE_URL: http://rubric-service:8013
+      SUBMISSION_SERVICE_URL: http://submission-service:8014
+      GRADING_SERVICE_URL: http://grading-service:8015
+      FILE_STORAGE_SERVICE_URL: http://file-storage-service:8016
+      NOTIFICATION_SERVICE_URL: http://notification-service:8017
+      PAYMENT_SERVICE_URL: http://payment-service:8018
+    depends_on:
+      - auth-service
+      - user-service
+      - rubric-service
+      - submission-service
+      - grading-service
+      - file-storage-service
+      - notification-service
+      - payment-service
+
+  auth-service:
+    build: .
+    command: node src/services/authService.js
+    env_file:
+      - .env
+    environment:
+      AUTH_SERVICE_HOST: 0.0.0.0
+      DATA_FILE: data/auth.json
+    volumes:
+      - ./backend-node/data:/app/data
+
+  user-service:
+    build: .
+    command: node src/services/userService.js
+    env_file:
+      - .env
+    environment:
+      USER_SERVICE_HOST: 0.0.0.0
+      DATA_FILE: data/user.json
+    volumes:
+      - ./backend-node/data:/app/data
+
+  rubric-service:
+    build: .
+    command: node src/services/rubricService.js
+    env_file:
+      - .env
+    environment:
+      RUBRIC_SERVICE_HOST: 0.0.0.0
+      DATA_FILE: data/rubric.json
+    volumes:
+      - ./backend-node/data:/app/data
+
+  submission-service:
+    build: .
+    command: node src/services/submissionService.js
+    env_file:
+      - .env
+    environment:
+      SUBMISSION_SERVICE_HOST: 0.0.0.0
+      DATA_FILE: data/submission.json
+      DATABASE_DIR: data
+      UPLOAD_DIR: uploads
     volumes:
       - ./backend-node/data:/app/data
       - ./backend-node/uploads:/app/uploads
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://localhost:8000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
+
+  grading-service:
+    build: .
+    command: node src/services/gradingService.js
+    env_file:
+      - .env
+    environment:
+      GRADING_SERVICE_HOST: 0.0.0.0
+      DATA_FILE: data/grading.json
+      DATABASE_DIR: data
+    volumes:
+      - ./backend-node/data:/app/data
+
+  file-storage-service:
+    build: .
+    command: node src/services/fileStorageService.js
+    env_file:
+      - .env
+    environment:
+      FILE_STORAGE_SERVICE_HOST: 0.0.0.0
+      DATA_FILE: data/file-storage.json
+      UPLOAD_DIR: uploads
+    volumes:
+      - ./backend-node/data:/app/data
+      - ./backend-node/uploads:/app/uploads
+
+  notification-service:
+    build: .
+    command: node src/services/notificationService.js
+    env_file:
+      - .env
+    environment:
+      NOTIFICATION_SERVICE_HOST: 0.0.0.0
+      DATA_FILE: data/notification.json
+    volumes:
+      - ./backend-node/data:/app/data
+
+  payment-service:
+    build: .
+    command: node src/services/paymentService.js
+    env_file:
+      - .env
+    environment:
+      PAYMENT_SERVICE_HOST: 0.0.0.0
+      DATA_FILE: data/payment.json
+    volumes:
+      - ./backend-node/data:/app/data

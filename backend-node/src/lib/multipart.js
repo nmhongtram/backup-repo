@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { config } from "./config.js";
+import { config } from "../config/config.js";
 import { readBody, safeFilename } from "./utils.js";
 
 function parseHeaders(raw) {

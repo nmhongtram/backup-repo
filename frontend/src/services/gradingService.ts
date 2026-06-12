@@ -1,6 +1,12 @@
 import apiClient from './apiClient';
 import type { Grading, CreateGradingRequest, UpdateGradingRequest } from '@/types';
 
+export interface RegradeJobResponse {
+  jobId: string;
+  submissionId: string;
+  status: string;
+}
+
 export const gradingService = {
   async getById(id: string): Promise<Grading> {
     const response = await apiClient.get<Grading>(`/gradings/${id}`);
@@ -27,8 +33,8 @@ export const gradingService = {
     return response.data;
   },
 
-  async requestAIRegrade(submissionId: string): Promise<Grading> {
-    const response = await apiClient.post<Grading>(`/gradings/ai-regrade`, { submissionId });
+  async requestAIRegrade(submissionId: string): Promise<RegradeJobResponse> {
+    const response = await apiClient.post<RegradeJobResponse>(`/gradings/ai-regrade`, { submissionId });
     return response.data;
   },
 };

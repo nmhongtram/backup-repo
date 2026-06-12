@@ -31,8 +31,8 @@ export const classService = {
     return response.data;
   },
 
-  async addStudent(classId: string, studentId: string): Promise<void> {
-    await apiClient.post(`/classes/${classId}/students`, { studentId });
+  async addStudent(classId: string, payload: { studentId?: string; name?: string; email?: string; student_code?: string }): Promise<void> {
+    await apiClient.post(`/classes/${classId}/students`, payload);
   },
 
   async removeStudent(classId: string, studentId: string): Promise<void> {

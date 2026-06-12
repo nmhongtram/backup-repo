@@ -1,5 +1,7 @@
 import apiClient from './apiClient';
-import type { Submission, UploadSubmissionRequest, SubmissionWithGrade } from '@/types';
+import type { Submission, SubmissionStatusSnapshot, UploadSubmissionRequest, SubmissionWithGrade } from '@/types';
+
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 
 export const submissionService = {
   async getAll(examId?: string): Promise<Submission[]> {
@@ -37,5 +39,23 @@ export const submissionService = {
   async getOCRText(id: string): Promise<{ text: string; confidence: number }> {
     const response = await apiClient.get<{ text: string; confidence: number }>(`/submissions/${id}/ocr`);
     return response.data;
+  },
+
+  async getStatus(id: string): Promise<SubmissionStatusSnapshot> {
+    const response = await apiClient.get<SubmissionStatusSnapshot>(`/submissions/${id}/status`);
+    return response.data;
+  },
+
+  watchStatus(id: string, onStatus: (snapshot: SubmissionStatusSnapshot) => void): () => void {
+    const token = localStorage.getItem('accessToken') || '';
+    const source = new EventSource(`${API_BASE_URL}/submissions/${id}/events?accessToken=${encodeURIComponent(token)}`);
+    const handler = (event: MessageEvent<string>) => {
+      onStatus(JSON.parse(event.data) as SubmissionStatusSnapshot);
+    };
+    source.addEventListener('submission-status', handler as EventListener);
+    return () => {
+      source.removeEventListener('submission-status', handler as EventListener);
+      source.close();
+    };
   },
 };

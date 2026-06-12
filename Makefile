@@ -4,7 +4,7 @@ run:
 	cd backend-node && npm run dev
 
 test:
-	@echo "Node backend has no external test runner yet; run: cd backend-node && npm start"
+	@echo "Node backend has no external test runner yet; run: cd backend-node && npm start for the microservice MVP"
 
 lint:
 	@echo "No Node linter configured for dependency-free MVP backend"

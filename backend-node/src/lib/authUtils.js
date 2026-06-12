@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { config } from "./config.js";
+import { config } from "../config/config.js";
 
 function b64url(input) {
   return Buffer.from(input).toString("base64url");
@@ -41,9 +41,20 @@ export function bearerUser(req, store) {
   const auth = req.headers.authorization || "";
   const match = auth.match(/^Bearer\s+(.+)$/i);
   if (!match) return null;
-  const decoded = verifyJwt(match[1]);
+  return tokenUser(match[1], store);
+}
+
+export function tokenUser(token, store) {
+  const decoded = verifyJwt(token);
   if (!decoded?.sub) return null;
   return store.users.find((user) => user.id === decoded.sub && !user.deletedAt) || null;
+}
+
+export function requestUser(req, store) {
+  const headerUser = bearerUser(req, store);
+  if (headerUser) return headerUser;
+  const queryToken = req.url?.searchParams?.get("accessToken");
+  return queryToken ? tokenUser(queryToken, store) : null;
 }
 
 export function publicUser(user) {

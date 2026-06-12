@@ -3,6 +3,9 @@ export type ConfidenceLevel = 'high' | 'medium' | 'low';
 export interface GradingScore {
   criteriaId: string;
   score: number;
+  maxScore?: number;
+  finalScore?: number;
+  confidence?: string;
   feedback?: string;
 }
 
@@ -28,7 +31,7 @@ export interface Grading {
   annotations: GradingAnnotation[];
   overallFeedback?: string;
   confidence: ConfidenceLevel;
-  status: 'ai_generated' | 'teacher_reviewed' | 'final';
+  status: 'ai_generated' | 'teacher_reviewed' | 'teacher_approved' | 'needs_review' | 'final';
   teacherId?: string;
   createdAt: string;
   updatedAt: string;
@@ -41,5 +44,5 @@ export interface CreateGradingRequest {
 }
 
 export interface UpdateGradingRequest extends Partial<CreateGradingRequest> {
-  status?: 'ai_generated' | 'teacher_reviewed' | 'final';
+  status?: 'ai_generated' | 'teacher_reviewed' | 'teacher_approved' | 'needs_review' | 'final';
 }

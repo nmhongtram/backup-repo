@@ -30,6 +30,21 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ toasts, addToast, removeToast }}>
       {children}
+      <div className="pointer-events-none fixed right-4 top-4 z-50 flex w-80 flex-col gap-3">
+        {toasts.map((toast) => {
+          const styles = {
+            success: 'border-green-200 bg-green-50 text-green-900',
+            error: 'border-red-200 bg-red-50 text-red-900',
+            warning: 'border-amber-200 bg-amber-50 text-amber-900',
+            info: 'border-slate-200 bg-white text-slate-900',
+          };
+          return (
+            <div key={toast.id} className={`pointer-events-auto rounded-xl border px-4 py-3 shadow-sm ${styles[toast.type]}`}>
+              <p className="text-sm font-medium">{toast.message}</p>
+            </div>
+          );
+        })}
+      </div>
     </ToastContext.Provider>
   );
 }

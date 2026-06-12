@@ -5,7 +5,7 @@ export interface Exam {
   rubricId: string;
   maxScore: number;
   duration: number;
-  status: 'draft' | 'active' | 'completed';
+  status: 'draft' | 'active' | 'completed' | 'published';
   submissionCount: number;
   createdAt: string;
 }

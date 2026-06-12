@@ -4,15 +4,15 @@ export const ROUTES = {
   REGISTER: '/register',
 
   // Teacher
-  DASHBOARD: '/dashboard',
-  CLASSES: '/classes',
-  CREATE_TEST: '/create-test',
-  UPLOAD_SUBMISSIONS: '/upload-submissions',
-  OCR_REVIEW: '/ocr-review',
-  GRADING_EDITOR: '/grading/:submissionId',
-  GRADEBOOK: '/gradebook',
-  MISTAKE_ANALYTICS: '/mistake-analytics',
-  REGRADE_QUEUE: '/regrade-queue',
+  DASHBOARD: '/teacher/dashboard',
+  CLASSES: '/teacher/classes',
+  CREATE_TEST: '/teacher/create-test',
+  UPLOAD_SUBMISSIONS: '/teacher/upload-submissions',
+  OCR_REVIEW: '/teacher/ocr-review',
+  GRADING_EDITOR: '/teacher/grading/:submissionId',
+  GRADEBOOK: '/teacher/gradebook',
+  MISTAKE_ANALYTICS: '/teacher/mistake-analytics',
+  REGRADE_QUEUE: '/teacher/regrade-queue',
 
   // Student
   STUDENT_DASHBOARD: '/student/dashboard',

@@ -4,8 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --watch src/server.js",
-    "start": "node src/server.js"
+    "dev": "node --watch src/micro.js",
+    "dev:gateway": "node --watch src/gateway.js",
+    "dev:micro": "node --watch src/micro.js",
+    "start": "node src/micro.js",
+    "start:gateway": "node src/gateway.js",
+    "start:micro": "node src/micro.js"
   },
   "engines": {
     "node": ">=20"

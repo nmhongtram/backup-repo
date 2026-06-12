@@ -1,4 +1,4 @@
-import { id } from "./utils.js";
+import { id } from "../lib/utils.js";
 
 const scoreRegex = /(\d+(?:[,.]\d+)?)\s*(?:đ|diem|điểm|pts?|point)?/i;
 

@@ -12,6 +12,11 @@ export const gradebookService = {
     return response.data;
   },
 
+  async getMyGrades(): Promise<StudentGradebook> {
+    const response = await apiClient.get<StudentGradebook>('/gradebook/student/me');
+    return response.data;
+  },
+
   async getExamEntries(examId: string): Promise<GradebookEntry[]> {
     const response = await apiClient.get<GradebookEntry[]>(`/gradebook/exam/${examId}`);
     return response.data;
