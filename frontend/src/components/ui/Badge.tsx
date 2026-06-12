@@ -12,6 +12,8 @@ const tones: Record<Tone, string> = {
   slate: 'bg-slate-100 text-slate-700 ring-slate-200',
 }
 
+export type BadgeTone = Tone
+
 export function Badge({ tone = 'slate', children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
   return <span className={cn('inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1', tones[tone], className)}>{children}</span>
 }

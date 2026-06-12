@@ -24,6 +24,7 @@ export const router = createBrowserRouter([
     path: '/teacher',
     element: <AppLayout />,
     children: [
+      { index: true, element: <Navigate to="/teacher/dashboard" replace /> },
       { path: 'dashboard', element: <DashboardPage /> },
       { path: 'classes', element: <ClassesPage /> },
       { path: 'tests/new', element: <CreateTestPage /> },
@@ -39,9 +40,11 @@ export const router = createBrowserRouter([
     path: '/student',
     element: <StudentLayout />,
     children: [
+      { index: true, element: <Navigate to="/student/dashboard" replace /> },
       { path: 'dashboard', element: <StudentDashboardPage /> },
       { path: 'results/:resultId', element: <StudentResultDetailPage /> },
       { path: 'regrade/:requestId', element: <StudentRegradePage /> },
     ],
   },
+  { path: '*', element: <Navigate to="/login" replace /> },
 ])

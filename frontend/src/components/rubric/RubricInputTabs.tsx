@@ -7,7 +7,7 @@ export function RubricInputTabs() {
   const [tab, setTab] = useState('upload')
   return (
     <div>
-      <Tabs tabs={[{ id: 'upload', label: 'Tải file rubric' }, { id: 'manual', label: 'Nhập tiêu chí thủ công' }]} value={tab} onChange={setTab} />
+      <Tabs tabs={[{ id: 'upload', label: 'Upload rubric file' }, { id: 'manual', label: 'Manual rubric input' }]} value={tab} onChange={setTab} />
       <TabPanel>{tab === 'upload' ? <RubricUploadBox /> : <RubricManualInput />}</TabPanel>
     </div>
   )

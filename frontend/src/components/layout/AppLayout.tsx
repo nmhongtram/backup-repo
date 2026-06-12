@@ -16,9 +16,9 @@ export function AppLayout() {
   const title = titles[location.pathname] ?? (location.pathname.includes('ocr-review') ? 'Kiểm tra OCR' : location.pathname.includes('grading') ? 'Duyệt chấm bài' : location.pathname.includes('upload') ? 'Tải bài làm' : 'GradeMind')
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F7F7FF]">
       <TeacherSidebar />
-      <div className="lg:pl-64">
+      <div className="lg:pl-[280px]">
         <Header title={title} subtitle="Luôn có giáo viên duyệt lại trước khi công bố điểm." />
         <main>
           <Outlet />
