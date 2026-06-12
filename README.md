@@ -6,7 +6,7 @@ AI hỗ trợ giáo viên Toán THCS/THPT chấm bài viết tay.
 
 | Layer | Technology |
 |-------|------------|
-| Backend | FastAPI + Uvicorn |
+| Backend | Node.js HTTP API |
 | Frontend | React + Vite + TypeScript + Tailwind CSS |
 | AI Agent | LangGraph + LangChain |
 | LLM | OpenAI GPT-4o-mini |
@@ -14,12 +14,11 @@ AI hỗ trợ giáo viên Toán THCS/THPT chấm bài viết tay.
 ## Project Structure
 
 ```
-├── src/                    # Backend (FastAPI)
-│   ├── agents/            # LangGraph Agent
-│   ├── api/               # API Routes
-│   ├── models/            # Pydantic Schemas
-│   ├── services/          # Business Logic
-│   └── main.py            # App Entry
+├── backend-node/           # Backend Node.js MVP
+│   ├── src/               # API, auth, storage, grading pipeline
+│   ├── data/              # Local JSON database
+│   └── uploads/           # Local uploaded files
+├── src/                    # Legacy FastAPI prototype
 ├── frontend/              # Frontend (React)
 │   ├── src/
 │   │   ├── app/          # App Router
@@ -42,14 +41,12 @@ AI hỗ trợ giáo viên Toán THCS/THPT chấm bài viết tay.
 ### Backend
 
 ```bash
-# Install dependencies
-pip install -r requirements.txt
-
 # Run server
-uvicorn src.main:app --reload --port 8000
+cd backend-node
+npm start
 
 # Open API docs
-# http://localhost:8000/docs
+# http://localhost:8000/health
 ```
 
 ### Frontend

@@ -10,10 +10,11 @@ services:
     env_file:
       - .env
     volumes:
-      - ./data:/app/data
+      - ./backend-node/data:/app/data
+      - ./backend-node/uploads:/app/uploads
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
       timeout: 10s
       retries: 3

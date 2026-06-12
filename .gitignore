@@ -18,3 +18,26 @@ build/
 # AI logs — tracked structure, ignored content
 .ai-log/*.jsonl
 .cursor/
+
+# Node backend runtime data
+backend-node/data/*.json
+backend-node/uploads/*
+!backend-node/uploads/.gitkeep
+node_modules/
+frontend/node_modules/
+
+# dependencies
+node_modules/
+frontend/node_modules/
+frontend/node_modules.winbackup/
+
+# generated
+.codegraph/
+
+# dependencies
+node_modules/
+frontend/node_modules/
+frontend/node_modules.winbackup/
+
+# generated
+.codegraph/
